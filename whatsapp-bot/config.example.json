@@ -1,0 +1,31 @@
+{
+  "groupNameContains": "Назва вашої групи",
+  "groupJid": "",
+  "commands": {
+    "summary": "!підсумок",
+    "stats": "!статистика",
+    "help": "!допомога",
+    "reset": "!скинути"
+  },
+  "windowHours": 24,
+  "autoSummary": {
+    "enabled": false,
+    "everyMinutes": 60
+  },
+  "delivery": {
+    "mode": "group",
+    "dmJid": ""
+  },
+  "formats": {
+    "summary": "*Підсумок за {{WINDOW}}*\n_{FROM} — {{TO}}_\n\nПовідомлень: *{{MESSAGE_COUNT}}*\nВідправників: *{{SENDER_COUNT}}*\nЗнайдено чисел: *{{NUMBER_COUNT}}*\nСума чисел: *{{NUMBER_SUM}}*\n\n*За відправниками*\n{{BY_SENDER}}\n\n*Числа*\n{{NUMBERS_LIST}}\n\n*Ключові рядки*\n{{KEY_LINES}}",
+    "stats": "*Статистика*\nПовідомлень у вікні: {{MESSAGE_COUNT}}\nЧисел: {{NUMBER_COUNT}}\nСума: {{NUMBER_SUM}}\nСереднє: {{NUMBER_AVG}}",
+    "bySenderLine": "• {{SENDER}}: {{COUNT}} пов., сума {{SUM}}",
+    "numberLine": "• {{VALUE}} ({{SENDER}}, {{TIME}})",
+    "keyLine": "• {{TEXT}} — {{SENDER}}"
+  },
+  "analysis": {
+    "numberLocale": "uk-UA",
+    "keyLineMinLength": 8,
+    "ignoreCommands": true
+  }
+}

@@ -1,0 +1,7 @@
+node_modules/
+auth_info/
+data/messages.json
+data/state.json
+config.local.json
+*.log
+.DS_Store
