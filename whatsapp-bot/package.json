@@ -1,0 +1,22 @@
+{
+  "name": "whatsapp-group-analyzer",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Unofficial WhatsApp group listener that analyzes text/numbers and sends structured summaries",
+  "type": "module",
+  "main": "src/index.js",
+  "scripts": {
+    "start": "node src/index.js",
+    "groups": "node src/list-groups.js",
+    "test:analyze": "node src/analyzer.test.js"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "@hapi/boom": "^10.0.1",
+    "@whiskeysockets/baileys": "^7.0.0",
+    "pino": "^9.6.0",
+    "qrcode-terminal": "^0.12.0"
+  }
+}
