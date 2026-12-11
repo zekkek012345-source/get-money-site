@@ -1,5 +1,5 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
-import type { AppData, DiaryEntry, ExpenseItem, HorizonDays, TaskItem } from './types';
+import type { AppData, AppLocale, DiaryEntry, ExpenseItem, HorizonDays, TaskItem } from './types';
 import { toDateKey } from './dates';
 
 const STORAGE_KEY = 'denplan.v1';
@@ -9,6 +9,7 @@ const defaultData: AppData = {
   expenses: [],
   diary: [],
   horizonDays: 3,
+  locale: 'uk',
 };
 
 function createId(): string {
@@ -27,6 +28,7 @@ async function read(): Promise<AppData> {
       horizonDays: ([2, 3, 4] as HorizonDays[]).includes(parsed.horizonDays as HorizonDays)
         ? (parsed.horizonDays as HorizonDays)
         : 3,
+      locale: parsed.locale === 'en' || parsed.locale === 'uk' ? parsed.locale : 'uk',
     };
   } catch {
     return { ...defaultData, tasks: [], expenses: [], diary: [] };
@@ -44,6 +46,13 @@ export async function loadAppData(): Promise<AppData> {
 export async function setHorizonDays(horizonDays: HorizonDays): Promise<AppData> {
   const data = await read();
   const next = { ...data, horizonDays };
+  await write(next);
+  return next;
+}
+
+export async function setLocale(locale: AppLocale): Promise<AppData> {
+  const data = await read();
+  const next = { ...data, locale };
   await write(next);
   return next;
 }

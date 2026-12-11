@@ -17,7 +17,7 @@ import { formatMoney, formatShortDate, toDateKey } from '../../lib/dates';
 import { colors } from '../../lib/theme';
 
 export default function ExpensesScreen() {
-  const { data, loading, saveExpense, removeExpense } = useAppDataContext();
+  const { data, loading, locale, t, saveExpense, removeExpense } = useAppDataContext();
   const [open, setOpen] = useState(false);
   const [title, setTitle] = useState('');
   const [amountText, setAmountText] = useState('');
@@ -53,15 +53,20 @@ export default function ExpensesScreen() {
   }
 
   function confirmDelete(id: string, label: string) {
-    confirmAction('Видалити витрату?', label, () => {
-      void removeExpense(id);
-    });
+    confirmAction(
+      t('deleteExpenseTitle'),
+      label,
+      () => {
+        void removeExpense(id);
+      },
+      { confirm: t('delete'), cancel: t('cancel') }
+    );
   }
 
   if (loading || !data) {
     return (
       <SafeAreaView style={styles.safe}>
-        <Muted>Завантаження…</Muted>
+        <Muted>{t('loading')}</Muted>
       </SafeAreaView>
     );
   }
@@ -71,8 +76,8 @@ export default function ExpensesScreen() {
       <ScrollView contentContainerStyle={styles.content} showsVerticalScrollIndicator={false}>
         <View style={styles.headerRow}>
           <View style={{ flex: 1 }}>
-            <Title>Лічильник коштів</Title>
-            <Subtitle>Витрати зберігаються на цьому пристрої</Subtitle>
+            <Title>{t('expensesTitle')}</Title>
+            <Subtitle>{t('expensesSubtitle')}</Subtitle>
           </View>
           <Pressable style={styles.addFab} onPress={() => setOpen(true)}>
             <Text style={styles.addFabText}>+</Text>
@@ -81,21 +86,23 @@ export default function ExpensesScreen() {
 
         <Card style={styles.summaryCard}>
           <View style={styles.summaryRow}>
-            <Text style={styles.summaryLabel}>Сьогодні</Text>
-            <Text style={styles.summaryValue}>{formatMoney(todayTotal)}</Text>
+            <Text style={styles.summaryLabel}>{t('summaryToday')}</Text>
+            <Text style={styles.summaryValue}>{formatMoney(todayTotal, locale)}</Text>
           </View>
           <View style={styles.divider} />
           <View style={styles.summaryRow}>
-            <Text style={styles.summaryLabel}>За весь період</Text>
-            <Text style={[styles.summaryValue, styles.summaryAccent]}>{formatMoney(allTotal)}</Text>
+            <Text style={styles.summaryLabel}>{t('summaryAll')}</Text>
+            <Text style={[styles.summaryValue, styles.summaryAccent]}>
+              {formatMoney(allTotal, locale)}
+            </Text>
           </View>
         </Card>
 
-        <Text style={styles.sectionTitle}>Історія витрат</Text>
+        <Text style={styles.sectionTitle}>{t('expenseHistory')}</Text>
 
         {data.expenses.length === 0 ? (
           <Card>
-            <Muted>Поки немає записів. Додайте першу витрату.</Muted>
+            <Muted>{t('noExpenses')}</Muted>
           </Card>
         ) : (
           data.expenses.map((expense) => (
@@ -103,12 +110,16 @@ export default function ExpensesScreen() {
               <View style={styles.expenseTop}>
                 <View style={{ flex: 1, gap: 4 }}>
                   <Text style={styles.expenseTitle}>{expense.title}</Text>
-                  <Text style={styles.expenseDate}>{formatShortDate(expense.date)}</Text>
+                  <Text style={styles.expenseDate}>
+                    {formatShortDate(expense.date, locale)}
+                  </Text>
                 </View>
-                <Text style={styles.expenseAmount}>{formatMoney(expense.amount)}</Text>
+                <Text style={styles.expenseAmount}>
+                  {formatMoney(expense.amount, locale)}
+                </Text>
               </View>
               <SecondaryButton
-                label="Видалити"
+                label={t('delete')}
                 danger
                 onPress={() => confirmDelete(expense.id, expense.title)}
               />
@@ -117,27 +128,32 @@ export default function ExpensesScreen() {
         )}
       </ScrollView>
 
-      <FormModal visible={open} title="Нова витрата" onClose={() => setOpen(false)}>
+      <FormModal
+        visible={open}
+        title={t('newExpense')}
+        onClose={() => setOpen(false)}
+        closeLabel={t('close')}
+      >
         <Field
-          placeholder="Що купив / на що витратив"
+          placeholder={t('expenseWhat')}
           value={title}
           onChangeText={setTitle}
           autoFocus
         />
         <Field
-          placeholder="Сума, грн"
+          placeholder={t('amountUah')}
           value={amountText}
           onChangeText={setAmountText}
           keyboardType="decimal-pad"
         />
         <Field
-          placeholder="Дата (РРРР-ММ-ДД)"
+          placeholder={t('dateField')}
           value={date}
           onChangeText={setDate}
           autoCapitalize="none"
         />
         <PrimaryButton
-          label="Зберегти"
+          label={t('save')}
           onPress={() => void onSave()}
           disabled={!title.trim() || !parseAmount(amountText)}
         />

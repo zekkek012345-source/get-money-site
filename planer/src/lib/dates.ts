@@ -1,3 +1,4 @@
+import type { Locale } from './i18n';
 import type { HorizonDays } from './types';
 
 const ukDays = ['неділя', 'понеділок', 'вівторок', 'середа', 'четвер', 'пʼятниця', 'субота'];
@@ -40,31 +41,53 @@ export function dayKeysForHorizon(horizon: HorizonDays): string[] {
   return Array.from({ length: horizon + 1 }, (_, i) => toDateKey(addDays(today, i)));
 }
 
-export function formatDayHeading(dateKey: string): string {
+export function formatDayHeading(dateKey: string, locale: Locale = 'uk'): string {
   const today = toDateKey();
   const tomorrow = toDateKey(addDays(new Date(), 1));
   const date = parseDateKey(dateKey);
-  const label = `${ukDays[date.getDay()]}, ${date.getDate()} ${ukMonths[date.getMonth()]}`;
+  const localeTag = locale === 'uk' ? 'uk-UA' : 'en-US';
 
-  if (dateKey === today) return `Сьогодні · ${label}`;
-  if (dateKey === tomorrow) return `Завтра · ${label}`;
+  if (locale === 'uk') {
+    const label = `${ukDays[date.getDay()]}, ${date.getDate()} ${ukMonths[date.getMonth()]}`;
+    if (dateKey === today) return `Сьогодні · ${label}`;
+    if (dateKey === tomorrow) return `Завтра · ${label}`;
+    return label.charAt(0).toUpperCase() + label.slice(1);
+  }
+
+  const label = date.toLocaleDateString(localeTag, {
+    weekday: 'long',
+    day: 'numeric',
+    month: 'long',
+  });
+  if (dateKey === today) return `Today · ${label}`;
+  if (dateKey === tomorrow) return `Tomorrow · ${label}`;
   return label.charAt(0).toUpperCase() + label.slice(1);
 }
 
-export function formatShortDate(dateKey: string): string {
+export function formatShortDate(dateKey: string, locale: Locale = 'uk'): string {
   const date = parseDateKey(dateKey);
-  return `${date.getDate()} ${ukMonths[date.getMonth()]} ${date.getFullYear()}`;
+  if (locale === 'uk') {
+    return `${date.getDate()} ${ukMonths[date.getMonth()]} ${date.getFullYear()}`;
+  }
+  return date.toLocaleDateString('en-US', {
+    day: 'numeric',
+    month: 'short',
+    year: 'numeric',
+  });
 }
 
-export function formatMoney(amount: number): string {
-  return new Intl.NumberFormat('uk-UA', {
+export function formatMoney(amount: number, locale: Locale = 'uk'): string {
+  return new Intl.NumberFormat(locale === 'uk' ? 'uk-UA' : 'en-US', {
     style: 'currency',
     currency: 'UAH',
     maximumFractionDigits: 2,
   }).format(amount);
 }
 
-export function formatTimeLabel(iso: string): string {
+export function formatTimeLabel(iso: string, locale: Locale = 'uk'): string {
   const date = new Date(iso);
-  return date.toLocaleTimeString('uk-UA', { hour: '2-digit', minute: '2-digit' });
+  return date.toLocaleTimeString(locale === 'uk' ? 'uk-UA' : 'en-US', {
+    hour: '2-digit',
+    minute: '2-digit',
+  });
 }

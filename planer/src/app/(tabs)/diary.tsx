@@ -17,7 +17,7 @@ import { formatDayHeading, formatShortDate, formatTimeLabel, toDateKey } from '.
 import { colors } from '../../lib/theme';
 
 export default function DiaryScreen() {
-  const { data, loading, saveDiary, removeDiary } = useAppDataContext();
+  const { data, loading, locale, t, saveDiary, removeDiary } = useAppDataContext();
   const [open, setOpen] = useState(false);
   const [text, setText] = useState('');
 
@@ -38,15 +38,20 @@ export default function DiaryScreen() {
   }
 
   function confirmDelete(id: string) {
-    confirmAction('Видалити запис?', 'Цю дію не можна скасувати.', () => {
-      void removeDiary(id);
-    });
+    confirmAction(
+      t('deleteEntryTitle'),
+      t('deleteEntryBody'),
+      () => {
+        void removeDiary(id);
+      },
+      { confirm: t('delete'), cancel: t('cancel') }
+    );
   }
 
   if (loading || !data) {
     return (
       <SafeAreaView style={styles.safe}>
-        <Muted>Завантаження…</Muted>
+        <Muted>{t('loading')}</Muted>
       </SafeAreaView>
     );
   }
@@ -56,8 +61,8 @@ export default function DiaryScreen() {
       <ScrollView contentContainerStyle={styles.content} showsVerticalScrollIndicator={false}>
         <View style={styles.headerRow}>
           <View style={{ flex: 1 }}>
-            <Title>Щоденник</Title>
-            <Subtitle>Нотатки окремо від задач і витрат</Subtitle>
+            <Title>{t('diaryTitle')}</Title>
+            <Subtitle>{t('diarySubtitle')}</Subtitle>
           </View>
           <Pressable style={styles.addFab} onPress={() => setOpen(true)}>
             <Text style={styles.addFabText}>+</Text>
@@ -65,52 +70,65 @@ export default function DiaryScreen() {
         </View>
 
         <Card style={styles.todayBanner}>
-          <Text style={styles.todayLabel}>Сьогодні</Text>
-          <Text style={styles.todayDate}>{formatDayHeading(today)}</Text>
-          <PrimaryButton label="Запис на сьогодні" onPress={() => setOpen(true)} />
+          <Text style={styles.todayLabel}>{t('diaryTodayBanner')}</Text>
+          <Text style={styles.todayDate}>{formatDayHeading(today, locale)}</Text>
+          <PrimaryButton label={t('diaryAddToday')} onPress={() => setOpen(true)} />
         </Card>
 
-        <Text style={styles.sectionTitle}>Записи за сьогодні</Text>
+        <Text style={styles.sectionTitle}>{t('diaryTodaySection')}</Text>
         {todayEntries.length === 0 ? (
           <Card>
-            <Muted>Ще немає нотаток на сьогодні. Додайте перший запис.</Muted>
+            <Muted>{t('diaryEmptyToday')}</Muted>
           </Card>
         ) : (
           todayEntries.map((entry) => (
             <Card key={entry.id} style={styles.entryCard}>
-              <Text style={styles.entryMeta}>{formatTimeLabel(entry.createdAt)}</Text>
+              <Text style={styles.entryMeta}>{formatTimeLabel(entry.createdAt, locale)}</Text>
               <Text style={styles.entryText}>{entry.text}</Text>
-              <SecondaryButton label="Видалити" danger onPress={() => confirmDelete(entry.id)} />
+              <SecondaryButton
+                label={t('delete')}
+                danger
+                onPress={() => confirmDelete(entry.id)}
+              />
             </Card>
           ))
         )}
 
         {earlier.length > 0 ? (
           <>
-            <Text style={styles.sectionTitle}>Раніше</Text>
+            <Text style={styles.sectionTitle}>{t('diaryEarlier')}</Text>
             {earlier.map((entry) => (
               <Card key={entry.id} style={styles.entryCard}>
                 <Text style={styles.entryMeta}>
-                  {formatShortDate(entry.date)} · {formatTimeLabel(entry.createdAt)}
+                  {formatShortDate(entry.date, locale)} · {formatTimeLabel(entry.createdAt, locale)}
                 </Text>
                 <Text style={styles.entryText}>{entry.text}</Text>
-                <SecondaryButton label="Видалити" danger onPress={() => confirmDelete(entry.id)} />
+                <SecondaryButton
+                  label={t('delete')}
+                  danger
+                  onPress={() => confirmDelete(entry.id)}
+                />
               </Card>
             ))}
           </>
         ) : null}
       </ScrollView>
 
-      <FormModal visible={open} title="Запис у щоденник" onClose={() => setOpen(false)}>
-        <Muted>Дата: сьогодні ({today})</Muted>
+      <FormModal
+        visible={open}
+        title={t('diaryModalTitle')}
+        onClose={() => setOpen(false)}
+        closeLabel={t('close')}
+      >
+        <Muted>{t('diaryDateToday', { date: today })}</Muted>
         <Field
-          placeholder="Що важливо записати…"
+          placeholder={t('diaryPlaceholder')}
           value={text}
           onChangeText={setText}
           multiline
           autoFocus
         />
-        <PrimaryButton label="Зберегти" onPress={() => void onSave()} disabled={!text.trim()} />
+        <PrimaryButton label={t('save')} onPress={() => void onSave()} disabled={!text.trim()} />
       </FormModal>
     </SafeAreaView>
   );

@@ -25,9 +25,12 @@ export type DiaryEntry = {
 
 export type HorizonDays = 2 | 3 | 4;
 
+export type AppLocale = 'uk' | 'en';
+
 export type AppData = {
   tasks: TaskItem[];
   expenses: ExpenseItem[];
   diary: DiaryEntry[];
   horizonDays: HorizonDays;
+  locale: AppLocale;
 };

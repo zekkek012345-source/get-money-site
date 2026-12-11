@@ -1,5 +1,6 @@
-import { useCallback, useEffect, useState } from 'react';
-import type { AppData, HorizonDays } from '../lib/types';
+import { useCallback, useEffect, useMemo, useState } from 'react';
+import { translate, type Locale } from '../lib/i18n';
+import type { AppData, AppLocale, HorizonDays } from '../lib/types';
 import * as storage from '../lib/storage';
 
 export function useAppData() {
@@ -22,9 +23,23 @@ export function useAppData() {
     setData(next);
   }, []);
 
+  const locale: Locale = data?.locale ?? 'uk';
+
+  const t = useCallback(
+    (key: string, vars?: Record<string, string | number>) => translate(locale, key, vars),
+    [locale]
+  );
+
   const setHorizon = useCallback(
     async (horizonDays: HorizonDays) => {
       refresh(await storage.setHorizonDays(horizonDays));
+    },
+    [refresh]
+  );
+
+  const setLocale = useCallback(
+    async (nextLocale: AppLocale) => {
+      refresh(await storage.setLocale(nextLocale));
     },
     [refresh]
   );
@@ -85,17 +100,38 @@ export function useAppData() {
     [refresh]
   );
 
-  return {
-    data,
-    loading,
-    setHorizon,
-    saveTask,
-    removeTask,
-    markDone,
-    markUndone,
-    saveExpense,
-    removeExpense,
-    saveDiary,
-    removeDiary,
-  };
+  return useMemo(
+    () => ({
+      data,
+      loading,
+      locale,
+      t,
+      setHorizon,
+      setLocale,
+      saveTask,
+      removeTask,
+      markDone,
+      markUndone,
+      saveExpense,
+      removeExpense,
+      saveDiary,
+      removeDiary,
+    }),
+    [
+      data,
+      loading,
+      locale,
+      t,
+      setHorizon,
+      setLocale,
+      saveTask,
+      removeTask,
+      markDone,
+      markUndone,
+      saveExpense,
+      removeExpense,
+      saveDiary,
+      removeDiary,
+    ]
+  );
 }

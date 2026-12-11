@@ -128,11 +128,13 @@ export function FormModal({
   title,
   children,
   onClose,
+  closeLabel = 'Закрити',
 }: {
   visible: boolean;
   title: string;
   children: React.ReactNode;
   onClose: () => void;
+  closeLabel?: string;
 }) {
   return (
     <Modal visible={visible} animationType="slide" transparent onRequestClose={onClose}>
@@ -141,7 +143,7 @@ export function FormModal({
           <View style={styles.modalHeader}>
             <Text style={styles.modalTitle}>{title}</Text>
             <Pressable onPress={onClose} hitSlop={12}>
-              <Text style={styles.modalClose}>Закрити</Text>
+              <Text style={styles.modalClose}>{closeLabel}</Text>
             </Pressable>
           </View>
           {children}

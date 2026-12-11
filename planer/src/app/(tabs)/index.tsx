@@ -19,8 +19,17 @@ import { colors } from '../../lib/theme';
 import type { HorizonDays, TaskItem } from '../../lib/types';
 
 export default function TasksScreen() {
-  const { data, loading, setHorizon, saveTask, removeTask, markDone, markUndone } =
-    useAppDataContext();
+  const {
+    data,
+    loading,
+    locale,
+    t,
+    setHorizon,
+    saveTask,
+    removeTask,
+    markDone,
+    markUndone,
+  } = useAppDataContext();
 
   const [editorOpen, setEditorOpen] = useState(false);
   const [editing, setEditing] = useState<TaskItem | null>(null);
@@ -100,15 +109,20 @@ export default function TasksScreen() {
   }
 
   function confirmDelete(task: TaskItem) {
-    confirmAction('Видалити задачу?', task.title, () => {
-      void removeTask(task.id);
-    });
+    confirmAction(
+      t('deleteTaskTitle'),
+      task.title,
+      () => {
+        void removeTask(task.id);
+      },
+      { confirm: t('delete'), cancel: t('cancel') }
+    );
   }
 
   if (loading || !data) {
     return (
       <SafeAreaView style={styles.safe}>
-        <Muted>Завантаження…</Muted>
+        <Muted>{t('loading')}</Muted>
       </SafeAreaView>
     );
   }
@@ -118,8 +132,8 @@ export default function TasksScreen() {
       <ScrollView contentContainerStyle={styles.content} showsVerticalScrollIndicator={false}>
         <View style={styles.headerRow}>
           <View style={{ flex: 1 }}>
-            <Title>Планер задач</Title>
-            <Subtitle>Сьогодні і ще {horizon} дн. вперед</Subtitle>
+            <Title>{t('tasksTitle')}</Title>
+            <Subtitle>{t('tasksSubtitle', { n: horizon })}</Subtitle>
           </View>
           <Pressable style={styles.addFab} onPress={() => openCreate()}>
             <Text style={styles.addFabText}>+</Text>
@@ -127,12 +141,12 @@ export default function TasksScreen() {
         </View>
 
         <Card style={styles.horizonCard}>
-          <Text style={styles.sectionLabel}>Горизонт планування</Text>
+          <Text style={styles.sectionLabel}>{t('horizon')}</Text>
           <View style={styles.chips}>
             {([2, 3, 4] as HorizonDays[]).map((value) => (
               <Chip
                 key={value}
-                label={`+${value} дні`}
+                label={t('horizonDays', { n: value })}
                 active={horizon === value}
                 onPress={() => void setHorizon(value)}
               />
@@ -143,15 +157,15 @@ export default function TasksScreen() {
         {dayKeys.map((day) => (
           <View key={day} style={styles.dayBlock}>
             <View style={styles.dayHeader}>
-              <Text style={styles.dayTitle}>{formatDayHeading(day)}</Text>
+              <Text style={styles.dayTitle}>{formatDayHeading(day, locale)}</Text>
               <Pressable onPress={() => openCreate(day)} hitSlop={8}>
-                <Text style={styles.dayAdd}>Додати</Text>
+                <Text style={styles.dayAdd}>{t('add')}</Text>
               </Pressable>
             </View>
 
             {(tasksByDay[day] ?? []).length === 0 ? (
               <Card>
-                <Muted>Немає задач на цей день</Muted>
+                <Muted>{t('noTasksDay')}</Muted>
               </Card>
             ) : (
               (tasksByDay[day] ?? []).map((task) => (
@@ -176,15 +190,17 @@ export default function TasksScreen() {
                       </Text>
                       {task.time ? <Text style={styles.taskMeta}>{task.time}</Text> : null}
                       {task.completed && task.completionNote ? (
-                        <Text style={styles.doneNote}>Як виконано: {task.completionNote}</Text>
+                        <Text style={styles.doneNote}>
+                          {t('howDone', { note: task.completionNote })}
+                        </Text>
                       ) : null}
                     </View>
                   </View>
 
                   <View style={styles.taskActions}>
-                    <SecondaryButton label="Змінити" onPress={() => openEdit(task)} />
+                    <SecondaryButton label={t('edit')} onPress={() => openEdit(task)} />
                     <SecondaryButton
-                      label="Видалити"
+                      label={t('delete')}
                       danger
                       onPress={() => confirmDelete(task)}
                     />
@@ -198,49 +214,46 @@ export default function TasksScreen() {
 
       <FormModal
         visible={editorOpen}
-        title={editing ? 'Редагувати задачу' : 'Нова задача'}
+        title={editing ? t('editTask') : t('newTask')}
         onClose={() => setEditorOpen(false)}
+        closeLabel={t('close')}
       >
-        <Field
-          placeholder="Назва задачі"
-          value={title}
-          onChangeText={setTitle}
-          autoFocus
-        />
-        <Text style={styles.fieldLabel}>Дата (РРРР-ММ-ДД)</Text>
+        <Field placeholder={t('taskName')} value={title} onChangeText={setTitle} autoFocus />
+        <Text style={styles.fieldLabel}>{t('dateYmd')}</Text>
         <View style={styles.chips}>
           {dayKeys.map((key) => (
             <Chip
               key={key}
-              label={key === toDateKey() ? 'Сьогодні' : key.slice(5)}
+              label={key === toDateKey() ? t('today') : key.slice(5)}
               active={date === key}
               onPress={() => setDate(key)}
             />
           ))}
         </View>
-        <Field
-          placeholder="Час (необовʼязково), напр. 14:30"
-          value={time}
-          onChangeText={setTime}
+        <Field placeholder={t('timeOptional')} value={time} onChangeText={setTime} />
+        <PrimaryButton
+          label={t('save')}
+          onPress={() => void onSaveTask()}
+          disabled={!title.trim()}
         />
-        <PrimaryButton label="Зберегти" onPress={() => void onSaveTask()} disabled={!title.trim()} />
       </FormModal>
 
       <FormModal
         visible={completeOpen}
-        title="Як саме виконано?"
+        title={t('howExactlyDone')}
         onClose={() => setCompleteOpen(false)}
+        closeLabel={t('close')}
       >
         {completing ? <Text style={styles.completeTitle}>{completing.title}</Text> : null}
         <Field
-          placeholder="Наприклад: подзвонив клієнту, надіслав звіт…"
+          placeholder={t('howDonePlaceholder')}
           value={note}
           onChangeText={setNote}
           multiline
           autoFocus
         />
         <PrimaryButton
-          label="Позначити виконаною"
+          label={t('markDone')}
           onPress={() => void onSaveCompletion()}
           disabled={!note.trim()}
         />
