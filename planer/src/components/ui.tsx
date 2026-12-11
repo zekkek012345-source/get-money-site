@@ -245,7 +245,7 @@ const styles = StyleSheet.create({
   },
   chipActive: {
     backgroundColor: colors.accentSoft,
-    borderColor: colors.accentDim,
+    borderColor: colors.accentOlive,
   },
   chipText: {
     color: colors.muted,
@@ -253,7 +253,7 @@ const styles = StyleSheet.create({
     fontWeight: '600',
   },
   chipTextActive: {
-    color: colors.accent,
+    color: colors.accentMint,
   },
   modalBackdrop: {
     flex: 1,

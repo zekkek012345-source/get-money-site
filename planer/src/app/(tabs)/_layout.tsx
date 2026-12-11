@@ -4,7 +4,13 @@ import { colors } from '../../lib/theme';
 
 function TabIcon({ label, focused }: { label: string; focused: boolean }) {
   return (
-    <Text style={{ fontSize: 18, opacity: focused ? 1 : 0.55, color: focused ? colors.accent : colors.muted }}>
+    <Text
+      style={{
+        fontSize: 18,
+        opacity: focused ? 1 : 0.55,
+        color: focused ? colors.accentMint : colors.muted,
+      }}
+    >
       {label}
     </Text>
   );

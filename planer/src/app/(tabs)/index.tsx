@@ -359,7 +359,7 @@ const styles = StyleSheet.create({
     fontSize: 13,
   },
   doneNote: {
-    color: colors.accent,
+    color: colors.accentMint,
     fontSize: 13,
     lineHeight: 18,
     marginTop: 2,

@@ -149,7 +149,7 @@ const styles = StyleSheet.create({
     gap: 10,
   },
   todayLabel: {
-    color: colors.accent,
+    color: colors.accentOlive,
     fontSize: 13,
     fontWeight: '700',
     textTransform: 'uppercase',
