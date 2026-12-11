@@ -1,0 +1,9 @@
+{
+  "ios": {
+    "CFBundleDisplayName": "ДеньПлан",
+    "NSUserTrackingUsageDescription": "Дані зберігаються лише на вашому пристрої."
+  },
+  "android": {
+    "app_name": "ДеньПлан"
+  }
+}
