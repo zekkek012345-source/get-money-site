@@ -2,7 +2,7 @@
   "expo": {
     "name": "ДеньПлан",
     "slug": "denplan",
-    "version": "1.1.0",
+    "version": "1.1.1",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
     "scheme": "denplan",
