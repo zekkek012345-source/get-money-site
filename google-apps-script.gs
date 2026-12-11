@@ -83,20 +83,20 @@ function notifyNewLead_(row) {
   if (!email) return;
 
   const subject = Utilities.formatString(
-    "[LeadPulse] New lead | score %s | %s",
+    "[LeadPulse] Новий лід | score %s | %s",
     row.lead_score,
-    row.niche || "n/a"
+    row.niche || "н/д"
   );
 
   const lines = [
-    "Name: " + row.name,
+    "Ім'я: " + row.name,
     "Email: " + row.email,
-    "Phone: " + row.phone,
-    "Niche: " + row.niche,
-    "Lead volume: " + row.lead_volume,
+    "Телефон: " + row.phone,
+    "Ніша: " + row.niche,
+    "Обсяг лідів: " + row.lead_volume,
     "Score: " + row.lead_score,
-    "Language: " + row.language,
-    "Page: " + row.page_url,
+    "Мова: " + row.language,
+    "Сторінка: " + row.page_url,
     "Referrer: " + row.referrer,
   ];
 
@@ -219,7 +219,7 @@ function dailyDigest() {
 
   const email = getAlertEmail_();
   if (email) {
-    MailApp.sendEmail(email, "[LeadPulse] Daily digest — " + newCount + " new", lines.join("\n"));
+    MailApp.sendEmail(email, "[LeadPulse] Щоденний дайджест — " + newCount + " new", lines.join("\n"));
   }
 }
 

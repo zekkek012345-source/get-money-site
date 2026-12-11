@@ -9,7 +9,7 @@ LEADPULSE — що вже зроблено автоматично (код + ре
    - Якщо треба інший email: Apps Script → Project Settings → Script properties → ALERT_EMAIL.
 
 2) Бронь 15 хв без Calendly
-   - У config.js задано BOOKING_URL = mailto:… — кнопки «Book 15-min call» відкривають листа.
+   - У config.js задано BOOKING_URL = mailto:… — кнопки «Дзвінок 15 хв» відкривають листа.
    - Пізніше можна додати CALENDLY_URL (https://…) — тоді пріоритет у Calendly.
 
 3) Google Sheet — один раз від вас (2 кліки)
@@ -21,9 +21,9 @@ LEADPULSE — що вже зроблено автоматично (код + ре
 
 ЩОДЕННИЙ РЕЖИМ (ви лише виконуєте контакт)
 -----------------------------------------
-Ранок: відкрити Leads → фільтр status=new (або читати дайджест у пошті) → топ за lead_score → Email #1 з templates/email-1-en.txt (підставити {{...}}).
+Ранок: відкрити Leads → фільтр status=new (або читати дайджест у пошті) → топ за lead_score → Email #1 з templates/email-1-uk.txt (підставити {{...}}). EN-версії: *-en.txt.
 
-Вечір: оновити status у таблиці → Email #2 з templates/email-2-followup-en.txt тим, хто мовчить.
+Вечір: оновити status у таблиці → Email #2 з templates/email-2-followup-uk.txt тим, хто мовчить.
 
 ПРАЙС У РОЗМОВІ
 ---------------
