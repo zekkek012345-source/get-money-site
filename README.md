@@ -1,6 +1,8 @@
 # LeadPulse AI Landing Page
 
-High-converting MVP landing page for selling an AI lead recovery service to local businesses.
+MVP-лендинг для продажу AI-сервісу повернення лідів локальному бізнесу.
+
+**Мова за замовчуванням — українська** (перемикач UA / EN / DE на сторінці).
 
 ## Files
 
